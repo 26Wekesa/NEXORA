@@ -1,0 +1,98 @@
+{% extends "staff/module.html" %}
+{% load static %}
+{% block title %}{{ project.reference_number }} | NEXORA Staff{% endblock %}
+{% block body %}
+<div class="staff-shell">
+    <aside class="staff-sidebar">
+        <a class="staff-brand" href="{% url 'core:staff_dashboard' %}" title="NEXORA Administration" aria-label="NEXORA Administration">
+            <img src="{% static 'images/nexora-monogram.png' %}" alt="">
+            <span><strong>NEXORA</strong><small>Administration</small></span>
+        </a>
+        <nav class="staff-nav">
+            <span class="staff-nav-label">Workspace</span>
+            <a href="{% url 'core:staff_dashboard' %}" title="Overview" aria-label="Overview"><b>◫</b><span>Overview</span></a>
+            <a class="active" href="{% url 'core:staff_projects' %}" title="Project requests" aria-label="Project requests"><b>⌁</b><span>Project requests</span></a>
+            <a href="{% url 'core:staff_orders' %}" title="Orders" aria-label="Orders"><b>▦</b><span>Orders</span></a>
+            <a href="{% url 'core:staff_payments' %}" title="Payments" aria-label="Payments"><b>◈</b><span>Payments</span></a>
+        </nav>
+    </aside>
+    <main class="staff-main">
+        <header class="staff-topbar">
+            <div class="staff-breadcrumb"><span>Projects</span><b>/</b><strong>{{ project.reference_number }}</strong></div>
+            <div class="staff-topbar-theme-control">{% include "components/dashboard_theme_toggle.html" %}</div>
+        </header>
+        <section class="staff-module">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-success" role="status">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            <div class="staff-module-heading">
+                <div>
+                    <p class="eyebrow dark"><span></span> Project request</p>
+                    <h1>{{ project.title }}</h1>
+                    <p>{{ project.reference_number }} · {{ project.customer_name }}</p>
+                </div>
+                <a class="btn btn-outline-primary" href="{% url 'core:staff_projects' %}">← Back to requests</a>
+            </div>
+            <div class="staff-detail-grid staff-progress-detail-grid">
+                <article class="staff-detail-card">
+                    <h2>Project requirements</h2>
+                    <dl>
+                        <dt>Customer</dt><dd>{{ project.customer_name }}</dd>
+                        <dt>Email</dt><dd>{{ project.email }}</dd>
+                        <dt>Phone</dt><dd>{{ project.phone }}</dd>
+                        <dt>Organization</dt><dd>{{ project.organization|default:"—" }}</dd>
+                        <dt>Project type</dt><dd>{{ project.project_type }}</dd>
+                        <dt>Budget</dt><dd>{{ project.budget_estimate }}</dd>
+                        <dt>Timeline</dt><dd>{{ project.preferred_timeline }}</dd>
+                    </dl>
+                    <h3>Description</h3>
+                    <p>{{ project.description|linebreaksbr }}</p>
+                    {% if project.required_features %}
+                        <h3>Required features</h3>
+                        <p>{{ project.required_features|linebreaksbr }}</p>
+                    {% endif %}
+                    <h3>Milestones</h3>
+                    {% if project.milestones.all %}
+                        <ul>
+                            {% for milestone in project.milestones.all %}
+                                <li>{{ milestone.title }}{% if milestone.is_done %} — Complete{% endif %}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>Milestones can be added from the project in Django admin.</p>
+                    {% endif %}
+                </article>
+                <aside class="staff-detail-card">
+                    <h2>Manage project progress</h2>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+                        {% for field in form %}
+                            <div class="staff-progress-field{% if field.field.widget.input_type == 'checkbox' %} staff-progress-checkbox{% endif %}">
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.errors %}<div class="invalid-feedback d-block">{{ field.errors|join:" " }}</div>{% endif %}
+                            </div>
+                        {% endfor %}
+                        <button class="btn btn-primary" type="submit">Save project update</button>
+                    </form>
+                </aside>
+            </div>
+            <section class="staff-detail-card staff-detail-updates">
+                <h2>Client-visible timeline</h2>
+                {% for update in project.updates.all %}
+                    <article class="staff-detail-update">
+                        <p>{{ update.message|linebreaksbr }}</p>
+                        {% if update.image %}<img src="{% url 'projects:update_image' update.pk %}" alt="Project update screenshot">{% endif %}
+                        <small>{{ update.created_at|date:"j M Y, g:i a" }}{% if update.author %} · {{ update.author.get_full_name|default:update.author.username }}{% endif %}</small>
+                    </article>
+                {% empty %}
+                    <p>No client-visible updates have been posted yet.</p>
+                {% endfor %}
+            </section>
+        </section>
+    </main>
+</div>
+{% endblock %}

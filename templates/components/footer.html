@@ -1,0 +1,10 @@
+{% load static %}
+<footer class="site-footer">
+    <div class="container site-footer-inner">
+        <a class="brand brand-light" href="{% url 'core:home' %}" aria-label="NEXORA Digital Solutions home">
+            <img class="brand-logo brand-logo-footer" src="{% static 'images/nexora-lockup.png' %}" alt="NEXORA Digital Solutions">
+        </a>
+        <p>Technology That Moves Your Business Forward.</p>
+        <p class="copyright">&copy; {% now "Y" %} NEXORA Digital Solutions</p>
+    </div>
+</footer>

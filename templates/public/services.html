@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Services | NEXORA Digital Solutions{% endblock %}
+
+{% block body %}
+<section class="page-hero compact orbital-watermark orbital-watermark-centered">
+    <div class="page-hero-grid" aria-hidden="true"></div>
+    <div class="container position-relative">
+        <p class="eyebrow"><span></span> Services</p>
+        <h1>Complete digital capability for every stage of growth.</h1>
+        <p>Explore focused services for websites, applications, digital products and ongoing technical support.</p>
+    </div>
+</section>
+
+<section class="catalog-section orbital-watermark orbital-watermark-centered orbital-watermark-light">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <article class="catalog-card">
+                    <div class="catalog-icon">⌁</div>
+                    <span class="catalog-number">01</span>
+                    <p class="catalog-kicker">Web Development</p>
+                    <h2>Professional websites that perform and inspire confidence.</h2>
+                    <p>Corporate, business, school, NGO, portfolio, e-commerce, restaurant and landing-page solutions.</p>
+                    <ul><li>Responsive interface design</li><li>CMS or Django implementation</li><li>Search and performance foundations</li></ul>
+                </article>
+            </div>
+            <div class="col-lg-6">
+                <article class="catalog-card navy-card">
+                    <div class="catalog-icon">◇</div>
+                    <span class="catalog-number">02</span>
+                    <p class="catalog-kicker">Custom Applications</p>
+                    <h2>Purpose-built systems for real operational needs.</h2>
+                    <p>School, inventory, booking, marketplace, customer management and business automation platforms.</p>
+                    <ul><li>Workflow analysis</li><li>Secure role-based access</li><li>Django architecture and ORM</li></ul>
+                </article>
+            </div>
+            <div class="col-lg-6">
+                <article class="catalog-card">
+                    <div class="catalog-icon">▦</div>
+                    <span class="catalog-number">03</span>
+                    <p class="catalog-kicker">Digital Products</p>
+                    <h2>Ready-to-use resources designed for practical value.</h2>
+                    <p>Website templates, Bootstrap templates, Django packages, HTML/CSS packages, UI kits and components.</p>
+                    <ul><li>Clear documentation</li><li>Organized source code</li><li>Defined license terms</li></ul>
+                </article>
+            </div>
+            <div class="col-lg-6">
+                <article class="catalog-card">
+                    <div class="catalog-icon">◎</div>
+                    <span class="catalog-number">04</span>
+                    <p class="catalog-kicker">Technical Support</p>
+                    <h2>Ongoing maintenance that keeps systems reliable.</h2>
+                    <p>Updates, bug fixes, performance improvements, deployment and hosting or domain assistance.</p>
+                    <ul><li>Issue diagnosis</li><li>Performance reviews</li><li>Deployment support</li></ul>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-panel">
+            <div><p class="eyebrow"><span></span> Request a quotation</p><h2>Choose the right solution.</h2></div>
+            <a class="btn btn-light btn-lg" href="{% url 'core:home' %}#contact">Start a conversation <span aria-hidden="true">→</span></a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Digital Store | NEXORA Digital Solutions{% endblock %}
+
+{% block body %}
+<section class="store-hero orbital-watermark orbital-watermark-centered">
+    <div class="store-grid" aria-hidden="true"></div>
+    <div class="container position-relative">
+        <p class="eyebrow"><span></span> NEXORA Digital Store</p>
+        <h1>Practical digital products for faster delivery.</h1>
+        <form class="store-search" method="get" role="search">
+            <label class="visually-hidden" for="storeSearch">Search products</label>
+            <input id="storeSearch" type="search" name="q" value="{{ search }}" placeholder="Search templates, Django packages, UI kits...">
+            <button type="submit" aria-label="Search">Search <span aria-hidden="true">→</span></button>
+        </form>
+    </div>
+</section>
+
+<section class="store-section orbital-watermark orbital-watermark-centered orbital-watermark-light">
+    <div class="container">
+        <div class="store-toolbar">
+            <nav aria-label="Product categories">
+                <a class="{% if not selected_category %}active{% endif %}" href="{% url 'products:store' %}{% if search %}?q={{ search|urlencode }}{% endif %}">All products</a>
+                {% for category in categories %}
+                    <a class="{% if selected_category == category.slug %}active{% endif %}" href="?{% if search %}q={{ search|urlencode }}&amp;{% endif %}category={{ category.slug }}">{{ category.name }}</a>
+                {% endfor %}
+            </nav>
+            <form method="get" class="sort-form">
+                {% if search %}<input type="hidden" name="q" value="{{ search }}">{% endif %}
+                {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+                <label for="sortProducts">Sort</label>
+                <select id="sortProducts" name="sort" onchange="this.form.submit()">
+                    <option value="featured" {% if sort == 'featured' %}selected{% endif %}>Featured</option>
+                    <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest</option>
+                    <option value="price-low" {% if sort == 'price-low' %}selected{% endif %}>Price: low to high</option>
+                    <option value="price-high" {% if sort == 'price-high' %}selected{% endif %}>Price: high to low</option>
+                </select>
+            </form>
+        </div>
+
+        {% if page_obj %}
+            <div class="row g-4 store-grid">
+                {% for product in page_obj %}
+                    <div class="col-md-6 col-xl-4">
+                        <article class="product-card">
+                            <a class="product-preview" href="{% url 'products:product_detail' product.slug %}">
+                                {% if product.preview_image %}
+                                    <img src="{{ product.preview_image.url }}" alt="{{ product.title }}">
+                                {% else %}
+                                    <div class="product-placeholder"><span>&lt;/&gt;</span></div>
+                                {% endif %}
+                                {% if product.is_featured %}<span class="product-badge">Featured</span>{% endif %}
+                            </a>
+                            <div class="product-content">
+                                <p>{{ product.category.name }}</p>
+                                <h2><a href="{% url 'products:product_detail' product.slug %}">{{ product.title }}</a></h2>
+                                <div class="product-meta">
+                                    <strong>{{ product.price }}</strong>
+                                    <form method="post" action="{% url 'cart:add' product.pk %}" data-cart-form>
+                                        {% csrf_token %}
+                                        <input type="hidden" name="next" value="{{ request.path }}">
+                                        <button type="submit" class="product-add" aria-label="Add {{ product.title }} to cart">Add to cart</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                {% empty %}
+                    <div class="col-12"><div class="empty-state"><h2>No products found</h2><p>Try another search or category.</p></div></div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if page_obj.has_other_pages %}
+            <nav class="store-pagination" aria-label="Store pages">
+                {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}{% if search %}&amp;q={{ search|urlencode }}{% endif %}{% if selected_category %}&amp;category={{ selected_category }}{% endif %}">Previous</a>{% endif %}
+                <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}{% if search %}&amp;q={{ search|urlencode }}{% endif %}{% if selected_category %}&amp;category={{ selected_category }}{% endif %}">Next</a>{% endif %}
+            </nav>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

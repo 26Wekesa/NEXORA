@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Portfolio | NEXORA Digital Solutions{% endblock %}
+
+{% block body %}
+<section class="page-hero compact orbital-watermark orbital-watermark-centered">
+    <div class="page-hero-grid" aria-hidden="true"></div>
+    <div class="container position-relative">
+        <p class="eyebrow"><span></span> Selected work</p>
+        <h1>Digital work built for clarity, utility and growth.</h1>
+        <p>Explore representative project categories as completed work, objectives and verified outcomes are published.</p>
+    </div>
+</section>
+
+<section class="portfolio-section orbital-watermark orbital-watermark-centered orbital-watermark-light">
+    <div class="container">
+        <div class="portfolio-toolbar" role="group" aria-label="Portfolio categories">
+            <button class="active" type="button" data-filter="all">All work</button>
+            <button type="button" data-filter="web">Websites</button>
+            <button type="button" data-filter="apps">Applications</button>
+            <button type="button" data-filter="commerce">Commerce</button>
+        </div>
+        <div class="row g-4 portfolio-grid">
+            <div class="col-md-6 col-lg-4" data-category="apps">
+                <article class="portfolio-card"><div class="portfolio-preview preview-blue"><div class="preview-shell"><span></span><span></span><span></span></div></div><div class="portfolio-content"><p>Custom application</p><h2>Operations Management Platform</h2><div><span>Django</span><span>PostgreSQL</span></div></div></article>
+            </div>
+            <div class="col-md-6 col-lg-4" data-category="commerce">
+                <article class="portfolio-card"><div class="portfolio-preview preview-teal"><div class="preview-shell commerce"><span></span><span></span><span></span></div></div><div class="portfolio-content"><p>E-commerce</p><h2>Modern Retail Experience</h2><div><span>Bootstrap</span><span>Django</span></div></div></article>
+            </div>
+            <div class="col-md-6 col-lg-4" data-category="web">
+                <article class="portfolio-card"><div class="portfolio-preview preview-navy"><div class="preview-shell"><span></span><span></span><span></span></div></div><div class="portfolio-content"><p>Corporate website</p><h2>Professional Brand Platform</h2><div><span>HTML</span><span>JavaScript</span></div></div></article>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

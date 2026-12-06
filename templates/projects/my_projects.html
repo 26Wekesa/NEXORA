@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}My Projects | NEXORA Digital Solutions{% endblock %}
+
+{% block extra_head %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/projects.css' %}?v=5">
+{% endblock %}
+
+{% block body %}
+<div class="client-workspace-shell">
+    {% include "components/client_workspace_sidebar.html" %}
+    <div class="client-workspace-main">
+        {% include "components/client_workspace_topbar.html" %}
+        <section class="client-workspace-content projects-dashboard">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}" role="status">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        <div class="projects-dashboard-heading">
+            <div>
+                <p class="eyebrow dark"><span></span> Your projects</p>
+                <h1>Project activity</h1>
+                <p>Track each project’s stage, progress, milestones, and team updates.</p>
+            </div>
+            <a class="btn btn-primary" href="{% url 'projects:request_project' %}">Request a project <span aria-hidden="true">→</span></a>
+        </div>
+
+        {% if project_requests %}
+            <div class="projects-list">
+                {% for project in project_requests %}
+                    <a class="project-list-card" href="{% url 'projects:project_detail' project.reference_number %}">
+                        <span class="project-list-mark" aria-hidden="true">N</span>
+                        <span class="project-list-content">
+                            <span class="project-list-reference">{{ project.reference_number }}</span>
+                            <strong>{{ project.title }}</strong>
+                            <span class="project-list-date">{{ project.get_stage_display }} · Updated {{ project.updated_at|date:"j M Y" }}</span>
+                            <span class="project-list-progress" role="progressbar" aria-label="{{ project.title }} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ project.progress_percent }}">
+                                <span style="width: {{ project.progress_percent }}%"></span>
+                            </span>
+                            <span class="project-list-progress-label">{{ project.progress_percent }}% complete</span>
+                        </span>
+                        <span class="project-status project-status-{{ project.status }}">{{ project.get_status_display }}</span>
+                        <span class="project-list-arrow" aria-hidden="true">→</span>
+                    </a>
+                {% endfor %}
+            </div>
+        {% elif search_query %}
+            <div class="projects-empty-state">
+                <span aria-hidden="true">⌕</span>
+                <h2>No projects match your search.</h2>
+                <p>Try a different project title, reference, or type.</p>
+                <a class="btn btn-primary" href="{% url 'projects:my_projects' %}">Clear search</a>
+            </div>
+        {% else %}
+            <div class="projects-empty-state">
+                <span aria-hidden="true">&lt;/&gt;</span>
+                <h2>Your project space is ready.</h2>
+                <p>Requests you submit while signed in will appear here with their latest status and team updates.</p>
+                <a class="btn btn-primary" href="{% url 'projects:request_project' %}">Submit a project request</a>
+            </div>
+        {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}

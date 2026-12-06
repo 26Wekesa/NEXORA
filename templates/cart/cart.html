@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Shopping Cart | NEXORA Digital Solutions{% endblock %}
+{% block body %}
+<section class="page-hero compact orbital-watermark orbital-watermark-centered">
+    <div class="page-hero-grid" aria-hidden="true"></div>
+    <div class="container position-relative">
+        <p class="eyebrow"><span></span> Your cart</p>
+        <h1>Review selected digital products.</h1>
+    </div>
+</section>
+<section class="cart-section orbital-watermark orbital-watermark-centered orbital-watermark-light"><div class="container">
+{% if items %}
+<div class="cart-layout">
+<div class="cart-items">{% for item in items %}<article class="cart-item">
+<div class="cart-item-icon">&lt;/&gt;</div><div><p>{{ item.product.category.name }}</p><h2>{{ item.product.title }}</h2><span>Quantity: {{ item.quantity }}</span></div><strong>{{ item.product.price }}</strong>
+</article>{% endfor %}</div>
+<aside class="cart-summary"><p>Order summary</p><div><span>Subtotal</span><strong>{{ cart.total }}</strong></div><a class="btn btn-primary w-100" href="{% url 'orders:checkout' %}">Proceed to checkout</a></aside>
+</div>
+{% else %}<div class="empty-state"><h2>Your cart is empty</h2><p>Browse the store to add digital products.</p><a class="btn btn-primary" href="{% url 'products:store' %}">Visit store</a></div>{% endif %}
+</div></section>
+{% endblock %}

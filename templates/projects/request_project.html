@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Request a Project | NEXORA Digital Solutions{% endblock %}
+
+{% block body %}
+<section class="page-hero compact">
+    <div class="page-hero-grid" aria-hidden="true"></div>
+    <div class="container position-relative">
+        <p class="eyebrow"><span></span> Project request</p>
+        <h1>Tell us what you need built.</h1>
+        <p>Share the requirements, business context and preferred timeline. A reference number will be generated after submission.</p>
+        {% if user.is_authenticated %}
+            <p>After you submit, you can follow the request and team updates in your project workspace.</p>
+        {% else %}
+            <p><a href="{% url 'accounts:register' %}">Create an account</a> or <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">sign in</a> before submitting to track your project online. Guest requests can still be submitted, but are followed up using your contact details.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="form-section">
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success request-alert" role="status">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        <div class="request-layout">
+            <aside class="request-aside">
+                <p class="eyebrow dark"><span></span> Helpful details</p>
+                <h2>What happens next?</h2>
+                <ol>
+                    <li><span>1</span><p><strong>Submission</strong>Your request receives a unique reference.</p></li>
+                    <li><span>2</span><p><strong>Review</strong>Requirements are reviewed for scope and feasibility.</p></li>
+                    <li><span>3</span><p><strong>Quotation</strong>You receive a separate quotation and timeline.</p></li>
+                </ol>
+            </aside>
+            <form method="post" enctype="multipart/form-data" class="request-form" novalidate>
+                {% csrf_token %}
+                {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+                <div class="row g-3">
+                    {% for field in form %}
+                        <div class="{% if field.name == 'description' or field.name == 'required_features' or field.name == 'reference_attachment' %}col-12{% else %}col-md-6{% endif %}">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}<div class="invalid-feedback d-block">{{ field.errors|join:" " }}</div>{% endif %}
+                        </div>
+                    {% endfor %}
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary btn-lg">Submit project request <span aria-hidden="true">→</span></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Customer Dashboard | NEXORA Digital Solutions{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/projects.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/dashboards.css' %}?v=2">
+{% endblock %}
+
+{% block body %}
+<section class="customer-dashboard">
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}" role="status">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="dashboard-welcome">
+            <div>
+                <p class="eyebrow dark"><span></span> Customer workspace</p>
+                <h1>Welcome{% if user.first_name %}, {{ user.first_name }}{% endif %}.</h1>
+                <p>Keep track of your project requests and digital product orders.</p>
+            </div>
+            <div class="dashboard-actions">
+                <a class="btn btn-primary" href="{% url 'projects:request_project' %}">Start a project <span aria-hidden="true">→</span></a>
+                <a class="dashboard-secondary-action" href="{% url 'accounts:profile' %}">Edit profile</a>
+            </div>
+        </div>
+
+        <div class="dashboard-metrics" aria-label="Your account summary">
+            <article class="dashboard-metric">
+                <span class="dashboard-metric-icon metric-blue" aria-hidden="true">⌁</span>
+                <span class="dashboard-metric-label">Project requests</span>
+                <strong>{{ project_count }}</strong>
+                <a href="{% url 'projects:my_projects' %}">View all projects <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="dashboard-metric">
+                <span class="dashboard-metric-icon metric-teal" aria-hidden="true">◈</span>
+                <span class="dashboard-metric-label">Active projects</span>
+                <strong>{{ active_project_count }}</strong>
+                <span class="dashboard-metric-note">Not yet completed or declined</span>
+            </article>
+            <article class="dashboard-metric">
+                <span class="dashboard-metric-icon metric-blue" aria-hidden="true">▦</span>
+                <span class="dashboard-metric-label">Orders placed</span>
+                <strong>{{ order_count }}</strong>
+                <a href="#recent-orders">View recent orders <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="dashboard-metric">
+                <span class="dashboard-metric-icon metric-amber" aria-hidden="true">◷</span>
+                <span class="dashboard-metric-label">Awaiting payment</span>
+                <strong>{{ pending_order_count }}</strong>
+                <span class="dashboard-metric-note">Orders with pending payment</span>
+            </article>
+        </div>
+
+        <div class="dashboard-content-grid">
+            <section class="dashboard-panel" aria-labelledby="dashboard-projects-heading">
+                <div class="dashboard-panel-heading">
+                    <div><p class="eyebrow dark"><span></span> Project activity</p><h2 id="dashboard-projects-heading">Recent projects</h2></div>
+                    <a href="{% url 'projects:my_projects' %}">All projects <span aria-hidden="true">→</span></a>
+                </div>
+                {% if recent_projects %}
+                    <div class="dashboard-record-list">
+                        {% for project in recent_projects %}
+                            <a class="dashboard-record" href="{% url 'projects:project_detail' project.reference_number %}">
+                                <span class="dashboard-record-icon" aria-hidden="true">N</span>
+                                <span class="dashboard-record-copy">
+                                    <strong>{{ project.title }}</strong>
+                                    <small>{{ project.reference_number }} · {{ project.get_stage_display }} · {{ project.progress_percent }}% complete</small>
+                                    <span class="dashboard-project-progress" role="progressbar" aria-label="{{ project.title }} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ project.progress_percent }}"><span style="width: {{ project.progress_percent }}%"></span></span>
+                                </span>
+                                <span class="project-status project-status-{{ project.status }}">{{ project.get_status_display }}</span>
+                                <span class="dashboard-record-arrow" aria-hidden="true">→</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="dashboard-empty">
+                        <p>You don’t have any project requests yet.</p>
+                        <a href="{% url 'projects:request_project' %}">Tell us what you’re planning <span aria-hidden="true">→</span></a>
+                    </div>
+                {% endif %}
+            </section>
+
+            <section class="dashboard-panel" id="recent-orders" aria-labelledby="dashboard-orders-heading">
+                <div class="dashboard-panel-heading">
+                    <div><p class="eyebrow dark"><span></span> Digital store</p><h2 id="dashboard-orders-heading">Recent orders</h2></div>
+                    <a href="{% url 'products:store' %}">Visit store <span aria-hidden="true">→</span></a>
+                </div>
+                {% if recent_orders %}
+                    <div class="dashboard-order-list">
+                        {% for order in recent_orders %}
+                            <a class="dashboard-order" href="{% url 'orders:order_detail' order.order_number %}">
+                                <span class="dashboard-order-main">
+                                    <strong>{{ order.order_number }}</strong>
+                                    <small>{{ order.created_at|date:"j M Y" }} · {{ order.currency }} {{ order.total|floatformat:2 }}</small>
+                                </span>
+                                <span class="dashboard-order-status dashboard-order-status-{{ order.status }}">{{ order.get_status_display }}</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="dashboard-empty">
+                        <p>Your digital product orders will appear here.</p>
+                        <a href="{% url 'products:store' %}">Browse the store <span aria-hidden="true">→</span></a>
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Staff Dashboard | NEXORA Digital Solutions{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/dashboards.css' %}?v=4">
+{% endblock %}
+
+{% block body %}
+<div class="staff-shell">
+    <aside class="staff-sidebar" aria-label="Administration navigation">
+        <a class="staff-brand" href="{% url 'core:staff_dashboard' %}" title="NEXORA Administration" aria-label="NEXORA Administration">
+            <img src="{% static 'images/nexora-monogram.png' %}" alt="">
+            <span><strong>NEXORA</strong><small>Administration</small></span>
+        </a>
+        <nav class="staff-nav">
+            <span class="staff-nav-label">Workspace</span>
+            <a class="active" href="{% url 'core:staff_dashboard' %}" title="Overview" aria-label="Overview"><b>◫</b><span>Overview</span></a>
+            <a href="{% url 'core:staff_customers' %}" title="Customers" aria-label="Customers"><b>♙</b><span>Customers</span></a>
+            <span class="staff-nav-label">Projects</span>
+            <a href="{% url 'core:staff_projects' %}" title="Project requests" aria-label="Project requests"><b>⌁</b><span>Project requests</span><em>{{ project_count }}</em></a>
+            <a href="{% url 'core:staff_active_projects' %}" title="Active projects" aria-label="Active projects"><b>◇</b><span>Active projects</span></a>
+            <a href="{% url 'core:staff_quotations' %}" title="Quotations" aria-label="Quotations"><b>▤</b><span>Quotations</span></a>
+            <span class="staff-nav-label">Commerce</span>
+            <a href="{% url 'core:staff_orders' %}" title="Orders" aria-label="Orders"><b>▦</b><span>Orders</span></a>
+            <a href="{% url 'core:staff_payments' %}" title="Payments" aria-label="Payments"><b>◈</b><span>Payments</span></a>
+            <a href="{% url 'core:staff_products' %}" title="Digital products" aria-label="Digital products"><b>▣</b><span>Digital products</span></a>
+            <a href="{% url 'core:staff_categories' %}" title="Categories" aria-label="Categories"><b>≡</b><span>Categories</span></a>
+            <a href="{% url 'core:staff_downloads' %}" title="Downloads and licenses" aria-label="Downloads and licenses"><b>↓</b><span>Downloads & licenses</span></a>
+            <span class="staff-nav-label">Business</span>
+            <a href="{% url 'core:staff_support' %}" title="Support tickets" aria-label="Support tickets"><b>?</b><span>Support tickets</span></a>
+            <a href="{% url 'core:staff_services' %}" title="Services" aria-label="Services"><b>✦</b><span>Services</span></a>
+            <a href="{% url 'core:staff_portfolio' %}" title="Portfolio" aria-label="Portfolio"><b>◉</b><span>Portfolio</span></a>
+            <a href="{% url 'core:staff_reports' %}" title="Reports and analytics" aria-label="Reports and analytics"><b>▥</b><span>Reports & analytics</span></a>
+        </nav>
+        <div class="staff-sidebar-footer">
+            <a href="{% url 'core:staff_team' %}" title="Staff management" aria-label="Staff management"><b>♙</b><span>Staff management</span></a>
+            <a href="{% url 'core:staff_settings' %}" title="Settings" aria-label="Settings"><b>⚙</b><span>Settings</span></a>
+        </div>
+    </aside>
+
+    <main class="staff-main">
+        <header class="staff-topbar">
+            <button class="staff-menu-button" type="button" aria-label="Toggle navigation" aria-expanded="true">☰</button>
+            <div class="staff-breadcrumb"><span>Workspace</span><b>/</b><strong>Overview</strong></div>
+            <form class="staff-search" action="{% url 'core:staff_projects' %}" method="get" role="search">
+                <span aria-hidden="true">⌕</span>
+                <input name="q" type="search" placeholder="Search project requests" aria-label="Search project requests">
+                <button type="submit" class="staff-search-submit">Search</button>
+            </form>
+            <a class="staff-notification" href="{% url 'core:staff_payments' %}?status=pending" aria-label="Pending payments">{{ pending_payment_count }}<em aria-hidden="true">!</em></a>
+            <details class="staff-profile-menu">
+                <summary><span>{{ user.first_name|first|default:user.username|first|upper }}</span><div><strong>{% if user.get_full_name %}{{ user.get_full_name }}{% else %}{{ user.username }}{% endif %}</strong><small>Staff account</small></div><b>⌄</b></summary>
+                <div class="staff-profile-popover">
+                    <a href="{% url 'accounts:profile' %}">Account settings</a>
+                    {% include "components/dashboard_theme_toggle.html" %}
+                    <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button type="submit">Logout</button></form>
+                </div>
+            </details>
+        </header>
+
+        <section class="staff-dashboard">
+            <div class="staff-dashboard-heading">
+                <div><p class="eyebrow dark"><span></span> Business overview</p><h1>Welcome back{% if user.first_name %}, {{ user.first_name }}{% endif %}</h1><p>Live activity and performance across your NEXORA workspace.</p></div>
+                <div class="staff-heading-actions"><a class="btn btn-primary" href="{% url 'core:staff_projects' %}">Review requests <span>→</span></a></div>
+            </div>
+
+            <form class="staff-period-filter" method="get" action="{% url 'core:staff_dashboard' %}">
+                <div class="staff-period-options" role="group" aria-label="Select reporting period">
+                    <button name="period" value="today" class="{% if period == 'today' %}active{% endif %}">Today</button>
+                    <button name="period" value="7d" class="{% if period == '7d' %}active{% endif %}">7 days</button>
+                    <button name="period" value="30d" class="{% if period == '30d' %}active{% endif %}">30 days</button>
+                    <button name="period" value="mtd" class="{% if period == 'mtd' %}active{% endif %}">MTD</button>
+                    <button name="period" value="ytd" class="{% if period == 'ytd' %}active{% endif %}">YTD</button>
+                </div>
+                <span class="staff-period-caption">Showing {{ filtered_order_count }} orders and {{ filtered_project_count }} project requests</span>
+                <button class="staff-refresh-button" type="submit" name="period" value="{{ period }}"><span aria-hidden="true">↻</span> Refresh</button>
+            </form>
+
+            <div class="staff-kpi-grid" aria-label="Current business activity">
+                <a class="staff-kpi-card" href="{% url 'core:staff_customers' %}"><span class="staff-kpi-icon kpi-violet">♙</span><span class="staff-kpi-copy"><small>Customers</small><strong>{{ customer_count }}</strong><em>{{ new_customer_count }} new in 30 days</em></span></a>
+                <a class="staff-kpi-card" href="{% url 'core:staff_projects' %}"><span class="staff-kpi-icon kpi-blue">⌁</span><span class="staff-kpi-copy"><small>Project requests</small><strong>{{ project_count }}</strong><em>{{ filtered_project_count }} in selected period</em></span></a>
+                <a class="staff-kpi-card" href="{% url 'core:staff_projects' %}?status=reviewing"><span class="staff-kpi-icon kpi-amber">◷</span><span class="staff-kpi-copy"><small>Under review</small><strong>{{ reviewing_project_count }}</strong><em>Requests needing attention</em></span></a>
+                <a class="staff-kpi-card" href="{% url 'core:staff_projects' %}?status=in_progress"><span class="staff-kpi-icon kpi-teal">◇</span><span class="staff-kpi-copy"><small>Active projects</small><strong>{{ active_project_count }}</strong><em>{{ completed_project_count }} completed</em></span></a>
+                <a class="staff-kpi-card" href="{% url 'core:staff_orders' %}"><span class="staff-kpi-icon kpi-blue">▦</span><span class="staff-kpi-copy"><small>All orders</small><strong>{{ order_count }}</strong><em>{{ filtered_order_count }} in selected period</em></span></a>
+                <a class="staff-kpi-card" href="{% url 'core:staff_orders' %}?status=pending"><span class="staff-kpi-icon kpi-orange">◷</span><span class="staff-kpi-copy"><small>Orders awaiting payment</small><strong>{{ pending_order_count }}</strong><em>Open orders</em></span></a>
+                <a class="staff-kpi-card" href="{% url 'core:staff_payments' %}?status=successful"><span class="staff-kpi-icon kpi-green">✓</span><span class="staff-kpi-copy"><small>Successful payments</small><strong>{{ successful_payment_count }}</strong><em>Verified transactions</em></span></a>
+                <a class="staff-kpi-card" href="{% url 'core:staff_payments' %}?status=pending"><span class="staff-kpi-icon kpi-pink">◇</span><span class="staff-kpi-copy"><small>Pending payments</small><strong>{{ pending_payment_count }}</strong><em>Awaiting provider confirmation</em></span></a>
+            </div>
+
+            <div class="staff-insight-grid">
+                <section class="staff-widget staff-activity-widget" aria-labelledby="staff-activity-title">
+                    <div class="staff-widget-heading"><div><h2 id="staff-activity-title">Orders & project requests</h2><p>Daily activity in the selected period</p></div><span class="staff-widget-mark">↗</span></div>
+                    <div class="staff-chart-legend"><span><i class="legend-orders"></i>Orders</span><span><i class="legend-projects"></i>Project requests</span></div>
+                    <div class="staff-bar-chart" role="img" aria-label="Order and project request counts by day or month">
+                        {% for point in chart_points %}
+                            <div class="staff-chart-column" title="{{ point.label }}: {{ point.orders }} orders, {{ point.projects }} project requests">
+                                <div class="staff-chart-bars"><i class="staff-bar orders-bar" style="height:{{ point.orders_height }}%"></i><i class="staff-bar projects-bar" style="height:{{ point.projects_height }}%"></i></div>
+                                <span>{{ point.label }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <section class="staff-widget staff-top-products" aria-labelledby="staff-products-title">
+                    <div class="staff-widget-heading"><div><h2 id="staff-products-title">Top products</h2><p>Units sold across recorded orders</p></div><a href="{% url 'core:staff_products' %}">View all →</a></div>
+                    {% if top_products %}
+                        <ol class="staff-product-ranking">
+                            {% for product in top_products %}
+                                <li><span class="staff-rank">{{ forloop.counter }}</span><span class="staff-product-name">{{ product.product_title }}<i><b style="width:{{ product.share }}%"></b></i></span><strong>{{ product.units }} sold</strong></li>
+                            {% endfor %}
+                        </ol>
+                    {% else %}
+                        <div class="staff-widget-empty">Product sales will appear here when orders are placed.</div>
+                    {% endif %}
+                </section>
+            </div>
+
+            <div class="staff-insight-grid staff-insight-grid-lower">
+                <section class="staff-widget staff-pipeline-widget" aria-labelledby="staff-pipeline-title">
+                    <div class="staff-widget-heading"><div><h2 id="staff-pipeline-title">Project pipeline</h2><p>Current request distribution</p></div><a href="{% url 'core:staff_projects' %}">Manage →</a></div>
+                    <div class="staff-pipeline-list">
+                        {% for stage in project_pipeline %}
+                            <a href="{% url 'core:staff_projects' %}?status={{ stage.value }}" class="staff-pipeline-row"><span>{{ stage.label }}</span><i><b style="width:{{ stage.share }}%"></b></i><strong>{{ stage.count }}</strong></a>
+                        {% endfor %}
+                    </div>
+                </section>
+                <section class="staff-widget staff-quick-actions" aria-labelledby="staff-actions-title">
+                    <div class="staff-widget-heading"><div><h2 id="staff-actions-title">Quick actions</h2><p>Jump back into your daily work</p></div></div>
+                    <div class="staff-action-grid">
+                        <a href="{% url 'core:staff_projects' %}" class="action-violet"><span>⌁</span>Review requests</a>
+                        <a href="{% url 'core:staff_orders' %}" class="action-blue"><span>▦</span>Manage orders</a>
+                        <a href="{% url 'core:staff_products' %}" class="action-orange"><span>▣</span>View products</a>
+                        <a href="{% url 'core:staff_customers' %}" class="action-pink"><span>♙</span>Customers</a>
+                        <a href="{% url 'core:staff_payments' %}" class="action-green"><span>◈</span>Payments</a>
+                        <a href="{% url 'core:staff_reports' %}" class="action-cyan"><span>↗</span>Reports</a>
+                    </div>
+                </section>
+            </div>
+
+            <section class="staff-widget staff-project-activity" aria-labelledby="staff-projects-heading">
+                <div class="staff-widget-heading"><div><h2 id="staff-projects-heading">Recently updated requests</h2><p>Project work that may need your attention</p></div><a href="{% url 'core:staff_projects' %}">All requests →</a></div>
+                {% if recent_projects %}
+                    <div class="staff-project-list">
+                        {% for project in recent_projects %}
+                            <a class="staff-project-row" href="{% url 'core:staff_project_detail' project.reference_number %}"><span class="staff-project-mark">N</span><span class="staff-project-copy"><strong>{{ project.project_type }}</strong><small>{{ project.reference_number }} · {{ project.customer_name }} · {{ project.updated_at|date:"j M Y" }}</small></span><span class="staff-status">{{ project.get_status_display }}</span><b aria-hidden="true">→</b></a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="staff-widget-empty">No project requests have been submitted yet.</div>
+                {% endif %}
+            </section>
+
+            <div class="staff-insight-grid staff-insight-grid-lower">
+                <section class="staff-widget" aria-labelledby="staff-payment-methods-title">
+                    <div class="staff-widget-heading"><div><h2 id="staff-payment-methods-title">Payment methods</h2><p>Transaction records by provider</p></div><a href="{% url 'core:staff_payments' %}">All payments →</a></div>
+                    <div class="staff-payment-method-list">
+                        {% for method in payment_methods %}
+                            <div class="staff-payment-method"><span class="staff-payment-icon {% if method.value == 'mpesa' %}payment-mpesa{% else %}payment-card{% endif %}">{% if method.value == 'mpesa' %}M{% else %}▣{% endif %}</span><span><strong>{{ method.label }}</strong><small>{{ method.successful_count }} successful of {{ method.count }} transactions</small></span><b>{{ method.successful_count }}</b></div>
+                        {% empty %}
+                            <div class="staff-widget-empty">No payment methods are configured.</div>
+                        {% endfor %}
+                    </div>
+                </section>
+                <section class="staff-widget" aria-labelledby="staff-recent-payments-title">
+                    <div class="staff-widget-heading"><div><h2 id="staff-recent-payments-title">Recent payments</h2><p>Latest gateway transaction updates</p></div><a href="{% url 'core:staff_payments' %}">Review →</a></div>
+                    {% if recent_payments %}
+                        <div class="staff-recent-payment-list">
+                            {% for payment in recent_payments %}
+                                <a href="{% url 'core:staff_payments' %}?q={{ payment.provider_reference|urlencode }}" class="staff-recent-payment"><span class="staff-payment-icon {% if payment.status == 'successful' %}payment-success{% elif payment.status == 'failed' %}payment-failed{% else %}payment-waiting{% endif %}">{% if payment.status == 'successful' %}✓{% elif payment.status == 'failed' %}!{% else %}◷{% endif %}</span><span><strong>{{ payment.order.order_number }}</strong><small>{{ payment.get_method_display }} · {{ payment.initiated_at|date:"j M, H:i" }}</small></span><span class="staff-recent-payment-amount">{{ payment.currency }} {{ payment.amount|floatformat:2 }}<small>{{ payment.get_status_display }}</small></span></a>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="staff-widget-empty">No payment transactions have been recorded yet.</div>
+                    {% endif %}
+                </section>
+            </div>
+
+            <section class="staff-widget staff-recent-orders" aria-labelledby="staff-orders-heading">
+                <div class="staff-widget-heading"><div><h2 id="staff-orders-heading">Recent orders</h2><p>Latest store transactions and fulfilment status</p></div><a href="{% url 'core:staff_orders' %}">View all orders →</a></div>
+                {% if recent_orders %}
+                    <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Reference</th><th>Customer</th><th>Date</th><th>Status</th><th>Total</th><th>Payment</th></tr></thead><tbody>
+                    {% for order in recent_orders %}
+                        <tr><td><a href="{% url 'core:staff_order_detail' order.order_number %}"><strong>{{ order.order_number }}</strong></a></td><td>{{ order.customer_email }}</td><td>{{ order.created_at|date:"j M Y" }}</td><td><span class="staff-status">{{ order.get_status_display }}</span></td><td><strong>{{ order.currency }} {{ order.total|floatformat:2 }}</strong></td><td>{% if order.status == 'paid' or order.status == 'fulfilled' %}<span class="staff-status staff-status-success">Paid</span>{% elif order.status == 'refunded' %}<span class="staff-status staff-status-muted">Refunded</span>{% else %}<span class="staff-status staff-status-warning">Due</span>{% endif %}</td></tr>
+                    {% endfor %}
+                    </tbody></table></div>
+                {% else %}
+                    <div class="staff-widget-empty">No orders have been placed yet.</div>
+                {% endif %}
+            </section>
+        </section>
+    </main>
+</div>
+{% endblock %}

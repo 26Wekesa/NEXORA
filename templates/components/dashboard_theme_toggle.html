@@ -1,0 +1,11 @@
+{% if request.resolver_match.url_name == 'my_projects' or request.resolver_match.url_name == 'project_detail' %}
+    <button class="dashboard-theme-toggle" type="button" data-dashboard-theme-toggle aria-label="Switch to light mode" aria-pressed="true">
+        <span class="dashboard-theme-toggle-icon" data-theme-icon aria-hidden="true">☼</span>
+        <span data-theme-label>Light mode</span>
+    </button>
+{% else %}
+    <button class="dashboard-theme-toggle" type="button" data-dashboard-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="dashboard-theme-toggle-icon" data-theme-icon aria-hidden="true">◐</span>
+        <span data-theme-label>Dark mode</span>
+    </button>
+{% endif %}

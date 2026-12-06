@@ -1,0 +1,62 @@
+.orbital-watermark {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.orbital-watermark::after {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    right: 3%;
+    width: min(40vw, 500px);
+    height: 110%;
+    background: url("../images/nexora-orbital-logo.png") center / contain no-repeat;
+    content: "";
+    opacity: var(--orbital-watermark-opacity, .1);
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.page-hero.orbital-watermark::before,
+.store-hero.orbital-watermark::before { content: none; }
+.page-hero.orbital-watermark,
+.store-hero.orbital-watermark { --orbital-watermark-opacity: .14; }
+.orbital-watermark-light { --orbital-watermark-opacity: .045; }
+.orbital-watermark > .container { position: relative; z-index: 1; }
+
+.orbital-watermark-centered::after {
+    right: auto;
+    left: 50%;
+    width: min(78vw, 900px);
+    height: 118%;
+    transform: translate(-50%, -50%);
+}
+.page-hero.orbital-watermark-centered,
+.store-hero.orbital-watermark-centered { --orbital-watermark-opacity: .095; }
+.orbital-watermark-centered.orbital-watermark-light { --orbital-watermark-opacity: .035; }
+
+@media (max-width: 575.98px) {
+    .orbital-watermark::after {
+        right: -12%;
+        bottom: -3%;
+        top: auto;
+        width: min(80vw, 310px);
+        height: 58%;
+        transform: none;
+    }
+    .page-hero.orbital-watermark,
+    .store-hero.orbital-watermark { --orbital-watermark-opacity: .075; }
+    .orbital-watermark-centered::after {
+        top: 50%;
+        right: auto;
+        bottom: auto;
+        left: 50%;
+        width: min(94vw, 500px);
+        height: 82%;
+        transform: translate(-50%, -50%);
+    }
+    .page-hero.orbital-watermark-centered,
+    .store-hero.orbital-watermark-centered { --orbital-watermark-opacity: .06; }
+    .orbital-watermark-centered.orbital-watermark-light { --orbital-watermark-opacity: .025; }
+}

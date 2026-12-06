@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ order.order_number }} | NEXORA{% endblock %}
+{% block body %}
+<section class="page-hero compact orbital-watermark"><div class="page-hero-grid" aria-hidden="true"></div><div class="container position-relative"><p class="eyebrow"><span></span> Order received</p><h1>{{ order.order_number }}</h1></div></section>
+<section class="cart-section orbital-watermark orbital-watermark-light"><div class="container"><div class="order-detail-card">
+<div class="order-status"><span>Order status</span><strong>{{ order.get_status_display }}</strong></div>
+{% for item in order.items.all %}<div class="order-line"><div><p>{{ item.product_title }}</p><small>Quantity: {{ item.quantity }}</small></div><strong>{{ item.line_total }}</strong></div>{% endfor %}
+<div class="summary-total"><span>Total</span><strong>{{ order.total }}</strong></div>
+</div></div></section>
+{% endblock %}

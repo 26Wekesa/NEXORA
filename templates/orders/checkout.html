@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Checkout | NEXORA Digital Solutions{% endblock %}
+{% block body %}
+<section class="page-hero compact orbital-watermark">
+    <div class="page-hero-grid" aria-hidden="true"></div>
+    <div class="container position-relative"><p class="eyebrow"><span></span> Secure checkout</p><h1>Complete your purchase.</h1></div>
+</section>
+<section class="cart-section orbital-watermark orbital-watermark-light"><div class="container">
+{% if items %}
+<div class="checkout-layout">
+<form method="post" class="checkout-form">{% csrf_token %}
+<h2>Payment details</h2>
+<div class="mb-3"><label class="form-label" for="phone">M-Pesa or contact phone</label><input class="form-control" id="phone" name="phone" value="{% if user.customer_profile.phone %}{{ user.customer_profile.phone }}{% endif %}" placeholder="+254..."></div>
+<div class="payment-options">
+<label><input type="radio" name="payment_method" value="mpesa" checked> <span><strong>M-Pesa</strong><small>Safaricom STK Push</small></span></label>
+<label><input type="radio" name="payment_method" value="card" disabled> <span><strong>Card</strong><small>Provider pending eligibility</small></span></label>
+</div>
+<button class="btn btn-primary btn-lg w-100" type="submit">Create order for {{ cart.total }}</button>
+</form>
+<aside class="cart-summary"><p>Order summary</p>{% for item in items %}<div><span>{{ item.product.title }} × {{ item.quantity }}</span><strong>{{ item.product.price }}</strong></div>{% endfor %}<div class="summary-total"><span>Total</span><strong>{{ cart.total }}</strong></div></aside>
+</div>
+{% else %}<div class="empty-state"><h2>No items available for checkout</h2><a class="btn btn-primary" href="{% url 'products:store' %}">Browse products</a></div>{% endif %}
+</div></section>
+{% endblock %}

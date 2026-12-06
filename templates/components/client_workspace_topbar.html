@@ -1,0 +1,36 @@
+<header class="client-workspace-topbar">
+    <button class="client-workspace-menu-button" type="button" aria-label="Toggle navigation" aria-expanded="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
+    </button>
+    <div class="client-workspace-breadcrumb">
+        <span>Client workspace</span>
+        <b>/</b>
+        <strong>{% if project_request %}{{ project_request.reference_number }}{% else %}My projects{% endif %}</strong>
+    </div>
+    <form class="client-workspace-search" action="{% url 'projects:my_projects' %}" method="get" role="search">
+        <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg></span>
+        <input name="q" type="search" value="{{ search_query|default:'' }}" placeholder="Search projects" aria-label="Search projects">
+    </form>
+    <a class="client-workspace-notification" href="{% url 'projects:my_projects' %}" aria-label="Project activity" title="Project activity">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+    </a>
+    <details class="client-workspace-profile">
+        <summary>
+            <span class="client-workspace-avatar" aria-hidden="true">{{ user.first_name|first|default:user.username|first|upper }}</span>
+            <span class="client-workspace-profile-copy">
+                <strong>{% if user.get_full_name %}{{ user.get_full_name }}{% else %}{{ user.username }}{% endif %}</strong>
+                <small>Client account</small>
+            </span>
+            <b aria-hidden="true">⌄</b>
+        </summary>
+        <div class="client-workspace-profile-popover">
+            <a href="{% url 'accounts:profile' %}">Account settings</a>
+            <a href="{% url 'projects:my_projects' %}">My projects</a>
+            {% include "components/dashboard_theme_toggle.html" %}
+            <form action="{% url 'accounts:logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Log out</button>
+            </form>
+        </div>
+    </details>
+</header>

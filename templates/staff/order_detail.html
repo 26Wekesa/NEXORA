@@ -1,0 +1,17 @@
+{% extends "staff/module.html" %}
+{% block title %}{{ order.order_number }} | NEXORA Staff{% endblock %}
+{% block body %}
+<div class="staff-shell">
+    <aside class="staff-sidebar"><a class="staff-brand" href="{% url 'core:staff_dashboard' %}" title="NEXORA Administration" aria-label="NEXORA Administration"><img src="{% static 'images/nexora-monogram.png' %}" alt=""><span><strong>NEXORA</strong><small>Administration</small></span></a><nav class="staff-nav"><span class="staff-nav-label">Workspace</span><a href="{% url 'core:staff_dashboard' %}" title="Overview" aria-label="Overview"><b>◫</b><span>Overview</span></a><a class="active" href="{% url 'core:staff_orders' %}" title="Orders" aria-label="Orders"><b>▦</b><span>Orders</span></a><a href="{% url 'core:staff_payments' %}" title="Payments" aria-label="Payments"><b>◈</b><span>Payments</span></a></nav></aside>
+    <main class="staff-main">
+        <header class="staff-topbar"><div class="staff-breadcrumb"><span>Orders</span><b>/</b><strong>{{ order.order_number }}</strong></div><div class="staff-topbar-theme-control">{% include "components/dashboard_theme_toggle.html" %}</div></header>
+        <section class="staff-module">
+            <div class="staff-module-heading"><div><p class="eyebrow dark"><span></span> Digital store order</p><h1>{{ order.order_number }}</h1><p>{{ order.customer_email }} · {{ order.created_at|date:"j M Y, P" }}</p></div><a class="btn btn-outline-primary" href="{% url 'core:staff_orders' %}">← Back to orders</a></div>
+            <div class="staff-detail-grid">
+                <article class="staff-detail-card"><h2>Purchased items</h2>{% for item in order.items.all %}<div class="staff-line-item"><div><strong>{{ item.product_title }}</strong><small>Quantity {{ item.quantity }}</small></div><strong>{{ order.currency }} {{ item.line_total|floatformat:2 }}</strong></div>{% endfor %}<div class="staff-order-total"><span>Total</span><strong>{{ order.currency }} {{ order.total|floatformat:2 }}</strong></div></article>
+                <aside class="staff-detail-card"><h2>Fulfilment</h2><form method="post">{% csrf_token %}<label for="order-status">Order status</label><select id="order-status" name="status">{% for value, label in statuses %}<option value="{{ value }}" {% if order.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="btn btn-primary" type="submit">Save status</button></form></aside>
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}

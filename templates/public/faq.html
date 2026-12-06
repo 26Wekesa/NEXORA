@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Frequently Asked Questions | NEXORA Digital Solutions{% endblock %}
+
+{% block body %}
+<section class="page-hero compact">
+    <div class="page-hero-grid" aria-hidden="true"></div>
+    <div class="container position-relative">
+        <p class="eyebrow"><span></span> FAQ</p>
+        <h1>Answers to common questions.</h1>
+        <p>Learn how NEXORA approaches services, payments, projects, products and support.</p>
+    </div>
+</section>
+<section class="faq-section">
+    <div class="container faq-layout">
+        <div class="accordion" id="nexoraFaq">
+            <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">What services does NEXORA provide?</button></h2><div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#nexoraFaq"><div class="accordion-body">NEXORA provides website development, custom web applications, digital products and technical support.</div></div></div>
+            <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">How do project quotations work?</button></h2><div id="faq2" class="accordion-collapse collapse" data-bs-parent="#nexoraFaq"><div class="accordion-body">Submit a project request with scope and timing. NEXORA reviews the requirements before preparing a separate quotation.</div></div></div>
+            <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Can I purchase digital products securely?</button></h2><div id="faq3" class="accordion-collapse collapse" data-bs-parent="#nexoraFaq"><div class="accordion-body">Digital purchases will use verified payment callbacks, reconciliation and customer-specific download access.</div></div></div>
+            <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Do you provide ongoing support?</button></h2><div id="faq4" class="accordion-collapse collapse" data-bs-parent="#nexoraFaq"><div class="accordion-body">Yes. Maintenance, bug fixes, updates, performance improvements and deployment assistance can be agreed separately.</div></div></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

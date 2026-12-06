@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Account | NEXORA Digital Solutions{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/projects.css' %}?v=2">
+{% endblock %}
+
+{% block body %}
+<section class="account-section">
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}" role="status">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        <div class="account-layout">
+            <aside class="account-sidebar">
+                <div class="account-avatar">{{ user.first_name|first|default:user.username|first|upper }}</div>
+                <h1>{{ user.get_full_name|default:user.username }}</h1>
+                <p>{{ user.email }}</p>
+                {% if user.customer_profile.email_verified %}
+                    <span class="verified-badge">Email verified</span>
+                {% else %}
+                    <span class="pending-badge">Email verification pending</span>
+                {% endif %}
+                <form method="post" action="{% url 'accounts:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-light w-100">Sign out</button>
+                </form>
+            </aside>
+            <div class="account-content">
+                <p class="eyebrow dark"><span></span> Account settings</p>
+                <h2>Profile and contact details</h2>
+                <p><a class="profile-project-link" href="{% url 'accounts:dashboard' %}">Back to dashboard <span aria-hidden="true">→</span></a></p>
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        {% for field in form %}
+                            <div class="{% if field.name == 'avatar' %}col-12{% else %}col-md-6{% endif %}">
+                                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.errors %}<div class="invalid-feedback d-block">{{ field.errors|join:" " }}</div>{% endif %}
+                            </div>
+                        {% endfor %}
+                        <div class="col-12"><button class="btn btn-primary" type="submit">Save profile</button></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
