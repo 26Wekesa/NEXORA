@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ module_title }} | NEXORA Staff{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/dashboards.css' %}?v=4">
+{% endblock %}
+
+{% block body %}
+<div class="staff-shell">
+    <aside class="staff-sidebar" aria-label="Administration navigation">
+        <a class="staff-brand" href="{% url 'core:staff_dashboard' %}" title="NEXORA Administration" aria-label="NEXORA Administration"><img src="{% static 'images/nexora-monogram.png' %}" alt=""><span><strong>NEXORA</strong><small>Administration</small></span></a>
+        <nav class="staff-nav">
+            <span class="staff-nav-label">Workspace</span>
+            <a href="{% url 'core:staff_dashboard' %}" title="Overview" aria-label="Overview"><b>◫</b><span>Overview</span></a>
+            <a class="{% if active_module == 'customers' %}active{% endif %}" href="{% url 'core:staff_customers' %}" title="Customers" aria-label="Customers"><b>♙</b><span>Customers</span></a>
+            <span class="staff-nav-label">Projects</span>
+            <a class="{% if active_module == 'projects' or active_module == 'active-projects' %}active{% endif %}" href="{% url 'core:staff_projects' %}" title="Project requests" aria-label="Project requests"><b>⌁</b><span>Project requests</span></a>
+            <a class="{% if active_module == 'active-projects' %}active{% endif %}" href="{% url 'core:staff_active_projects' %}" title="Active projects" aria-label="Active projects"><b>◇</b><span>Active projects</span></a>
+            <a class="{% if active_module == 'quotations' %}active{% endif %}" href="{% url 'core:staff_quotations' %}" title="Quotations" aria-label="Quotations"><b>▤</b><span>Quotations</span></a>
+            <span class="staff-nav-label">Commerce</span>
+            <a class="{% if active_module == 'orders' %}active{% endif %}" href="{% url 'core:staff_orders' %}" title="Orders" aria-label="Orders"><b>▦</b><span>Orders</span></a>
+            <a class="{% if active_module == 'payments' %}active{% endif %}" href="{% url 'core:staff_payments' %}" title="Payments" aria-label="Payments"><b>◈</b><span>Payments</span></a>
+            <a class="{% if active_module == 'products' %}active{% endif %}" href="{% url 'core:staff_products' %}" title="Digital products" aria-label="Digital products"><b>▣</b><span>Digital products</span></a>
+            <a class="{% if active_module == 'categories' %}active{% endif %}" href="{% url 'core:staff_categories' %}" title="Categories" aria-label="Categories"><b>≡</b><span>Categories</span></a>
+            <a class="{% if active_module == 'downloads' %}active{% endif %}" href="{% url 'core:staff_downloads' %}" title="Downloads and licenses" aria-label="Downloads and licenses"><b>↓</b><span>Downloads & licenses</span></a>
+            <span class="staff-nav-label">Business</span>
+            <a class="{% if active_module == 'support' %}active{% endif %}" href="{% url 'core:staff_support' %}" title="Support tickets" aria-label="Support tickets"><b>?</b><span>Support tickets</span></a>
+            <a class="{% if active_module == 'services' %}active{% endif %}" href="{% url 'core:staff_services' %}" title="Services" aria-label="Services"><b>✦</b><span>Services</span></a>
+            <a class="{% if active_module == 'portfolio' %}active{% endif %}" href="{% url 'core:staff_portfolio' %}" title="Portfolio" aria-label="Portfolio"><b>◉</b><span>Portfolio</span></a>
+            <a class="{% if active_module == 'reports' %}active{% endif %}" href="{% url 'core:staff_reports' %}" title="Reports and analytics" aria-label="Reports and analytics"><b>▥</b><span>Reports & analytics</span></a>
+        </nav>
+        <div class="staff-sidebar-footer">
+            <a class="{% if active_module == 'team' %}active{% endif %}" href="{% url 'core:staff_team' %}" title="Staff management" aria-label="Staff management"><b>♙</b><span>Staff management</span></a>
+            <a class="{% if active_module == 'settings' %}active{% endif %}" href="{% url 'core:staff_settings' %}" title="Settings" aria-label="Settings"><b>⚙</b><span>Settings</span></a>
+        </div>
+    </aside>
+
+    <main class="staff-main">
+        <header class="staff-topbar">
+            <button class="staff-menu-button" type="button" aria-label="Toggle sidebar">☰</button>
+            <div class="staff-breadcrumb"><span>Administration</span><b>/</b><strong>{{ module_title }}</strong></div>
+            <form class="staff-search" method="get"><span aria-hidden="true">⌕</span><input name="q" value="{{ request.GET.q }}" type="search" placeholder="Search {{ module_title|lower }}" aria-label="Search {{ module_title }}"></form>
+            <a class="staff-notification" href="{% url 'core:staff_notifications' %}" aria-label="Notifications">♧</a>
+            <details class="staff-profile-menu"><summary><span>{{ user.first_name|first|default:user.username|first|upper }}</span><div><strong>{% if user.get_full_name %}{{ user.get_full_name }}{% else %}{{ user.username }}{% endif %}</strong><small>Staff account</small></div><b>⌄</b></summary><div class="staff-profile-popover"><a href="{% url 'accounts:profile' %}">Account settings</a>{% include "components/dashboard_theme_toggle.html" %}<form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button type="submit">Logout</button></form></div></details>
+        </header>
+
+        <section class="staff-module">
+            <div class="staff-module-heading">
+                <div><p class="eyebrow dark"><span></span> {{ module_kicker }}</p><h1>{{ module_title }}</h1><p>{{ module_description }}</p></div>
+            </div>
+
+            {% if statuses %}
+            <form class="staff-filters" method="get">
+                <div><label for="staff-status">Status</label><select id="staff-status" name="status"><option value="">All statuses</option>{% for value, label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+                {% if request.GET.q %}<input type="hidden" name="q" value="{{ request.GET.q }}">{% endif %}
+                <button type="submit">Apply filter</button>
+            </form>
+            {% endif %}
+
+            <div class="staff-table-card">
+                {% if records %}
+                    <div class="staff-table-wrap">
+                        <table class="staff-table">
+                            <thead>
+                                {% if record_type == 'customer' %}<tr><th>Customer</th><th>Email</th><th>Joined</th><th>Status</th></tr>{% endif %}
+                                {% if record_type == 'project' %}<tr><th>Reference</th><th>Customer</th><th>Project</th><th>Stage</th><th>Progress</th><th>Status</th><th>Updated</th></tr>{% endif %}
+                                {% if record_type == 'order' %}<tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr>{% endif %}
+                                {% if record_type == 'payment' %}<tr><th>Reference</th><th>Order</th><th>Amount</th><th>Method</th><th>Status</th></tr>{% endif %}
+                                {% if record_type == 'product' %}<tr><th>Product</th><th>Category</th><th>Price</th><th>Availability</th></tr>{% endif %}
+                                {% if record_type == 'portfolio' %}<tr><th>Project</th><th>Category</th><th>Featured</th><th>Added</th></tr>{% endif %}
+                            </thead>
+                            <tbody>
+                                {% for record in records %}
+                                    {% if record_type == 'customer' %}
+                                        <tr><td><strong>{{ record.get_full_name|default:record.username }}</strong><small>@{{ record.username }}</small></td><td>{{ record.email|default:"—" }}</td><td>{{ record.date_joined|date:"j M Y" }}</td><td><span class="staff-status {% if record.is_active %}staff-status-success{% else %}staff-status-muted{% endif %}">{% if record.is_active %}Active{% else %}Inactive{% endif %}</span></td></tr>
+                                    {% elif record_type == 'project' %}
+                                        <tr><td><a href="{% url 'core:staff_project_detail' record.reference_number %}"><strong>{{ record.reference_number }}</strong></a></td><td>{{ record.customer_name }}</td><td><strong>{{ record.title }}</strong><small>{{ record.project_type }}</small></td><td>{{ record.get_stage_display }}</td><td><span class="staff-table-progress" role="progressbar" aria-label="{{ record.title }} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ record.progress_percent }}"><span style="width: {{ record.progress_percent }}%"></span></span>{{ record.progress_percent }}%</td><td><span class="staff-status">{{ record.get_status_display }}</span></td><td>{{ record.updated_at|date:"j M Y" }}</td></tr>
+                                    {% elif record_type == 'order' %}
+                                        <tr><td><a href="{% url 'core:staff_order_detail' record.order_number %}"><strong>{{ record.order_number }}</strong></a></td><td>{{ record.customer_email }}</td><td><strong>{{ record.currency }} {{ record.total|floatformat:2 }}</strong></td><td><span class="staff-status">{{ record.get_status_display }}</span></td><td>{{ record.created_at|date:"j M Y" }}</td></tr>
+                                    {% elif record_type == 'payment' %}
+                                        <tr><td><strong>{{ record.provider_reference|default:"Pending reference" }}</strong></td><td>{{ record.order.order_number }}</td><td><strong>{{ record.currency }} {{ record.amount|floatformat:2 }}</strong></td><td>{{ record.get_method_display }}</td><td><span class="staff-status">{{ record.get_status_display }}</span></td></tr>
+                                    {% elif record_type == 'product' %}
+                                        <tr><td><strong>{{ record.title }}</strong></td><td>{{ record.category.name }}</td><td><strong>{{ record.price|floatformat:2 }}</strong></td><td><span class="staff-status {% if record.is_active %}staff-status-success{% endif %}">{% if record.is_active %}Active{% else %}Archived{% endif %}</span></td></tr>
+                                    {% elif record_type == 'portfolio' %}
+                                        <tr><td><strong>{{ record.title }}</strong></td><td>{{ record.category }}</td><td>{% if record.is_featured %}Featured{% else %}Standard{% endif %}</td><td>{{ record.created_at|date:"j M Y" }}</td></tr>
+                                    {% endif %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="staff-empty"><span>◇</span><h2>No records to show</h2><p>This module is ready for internal management workflows.</p></div>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}

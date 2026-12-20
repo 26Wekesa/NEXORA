@@ -1,0 +1,42 @@
+{% load static %}
+<header class="site-header" id="top" data-site-header>
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+        <div class="container">
+            <a class="brand" href="{% url 'core:home' %}" aria-label="NEXORA Digital Solutions home">
+                <img class="brand-logo" src="{% static 'images/nexora-lockup.png' %}" alt="NEXORA Digital Solutions">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainNav" aria-controls="mainNav"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %} href="{% url 'core:home' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %} href="{% url 'core:about' %}">About</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}" href="{% url 'core:services' %}">Services</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'portfolio' %}active{% endif %}" href="{% url 'core:portfolio' %}">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.app_name == 'products' %}active{% endif %}" href="{% url 'products:store' %}">Store</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'core:contact' %}">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'cart:cart' %}">Cart</a></li>
+                    <li class="nav-item ms-lg-3"><a class="btn btn-primary nav-cta" href="{% url 'core:home' %}#contact">Start a project</a></li>
+                    {% if user.is_authenticated %}
+                        {% if user.is_superuser or perms.projects.change_projectrequest and perms.orders.change_order and perms.payments.view_payment %}
+                            <li class="nav-item ms-lg-2"><a class="nav-link {% if request.resolver_match.url_name == 'staff_dashboard' %}active{% endif %}" href="{% url 'core:staff_dashboard' %}">Staff dashboard</a></li>
+                        {% endif %}
+                        <li class="nav-item ms-lg-2"><a class="nav-link nav-account-link" href="{% if user.is_staff or user.is_superuser %}{% url 'accounts:dashboard' %}{% else %}{% url 'projects:my_projects' %}{% endif %}">Dashboard</a></li>
+                        <li class="nav-item ms-lg-2">
+                            <form class="m-0" action="{% url 'accounts:logout' %}" method="post">
+                                {% csrf_token %}
+                                <button class="nav-link nav-logout-link" type="submit">Log out</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li class="nav-item ms-lg-2"><a class="nav-link nav-account-link" href="{% url 'accounts:login' %}">Login</a></li>
+                        <li class="nav-item ms-lg-1"><a class="nav-link nav-register-link" href="{% url 'accounts:register' %}">Register</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

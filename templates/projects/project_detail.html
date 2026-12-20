@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project_request.title }} | My Projects | NEXORA{% endblock %}
+
+{% block extra_head %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/projects.css' %}?v=5">
+{% endblock %}
+
+{% block body %}
+<div class="client-workspace-shell">
+    {% include "components/client_workspace_sidebar.html" %}
+    <div class="client-workspace-main">
+        {% include "components/client_workspace_topbar.html" %}
+        <section class="project-detail-section client-workspace-content">
+        <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}" role="status">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        <div class="client-project-heading">
+            <div>
+                <p class="eyebrow dark"><span></span> Project request · {{ project_request.reference_number }}</p>
+                <h1>{{ project_request.title }}</h1>
+                <p>Submitted {{ project_request.created_at|date:"j F Y" }} · Updated {{ project_request.updated_at|date:"j F Y" }}</p>
+            </div>
+            <a class="btn btn-primary" href="{% url 'projects:request_project' %}">Request another project</a>
+        </div>
+        <div class="project-detail-layout">
+            <div class="project-detail-main">
+                <section class="project-detail-card project-progress-card">
+                    <div class="project-detail-title">
+                        <div>
+                            <p class="eyebrow dark"><span></span> Project progress</p>
+                            <h2>{{ project_request.get_stage_display }}</h2>
+                        </div>
+                        <span class="project-status project-status-{{ project_request.status }}">{{ project_request.get_status_display }}</span>
+                    </div>
+                    <div class="project-progress-summary">
+                        <strong>{{ project_request.progress_percent }}% complete</strong>
+                        <span>Last updated {{ project_request.updated_at|date:"j M Y" }}</span>
+                    </div>
+                    <div class="project-progress-track" role="progressbar" aria-label="Project progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ project_request.progress_percent }}">
+                        <span style="width: {{ project_request.progress_percent }}%"></span>
+                    </div>
+                    <ol class="project-stage-tracker" aria-label="Project stages">
+                        {% for stage_value, stage_label in stage_choices %}
+                            <li class="{% if forloop.counter0 < current_stage_index %}is-complete{% elif forloop.counter0 == current_stage_index %}is-current{% endif %}">
+                                <span aria-hidden="true">{% if forloop.counter0 < current_stage_index %}✓{% else %}{{ forloop.counter }}{% endif %}</span>
+                                <small>{{ stage_label }}</small>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                </section>
+
+                <section class="project-detail-card">
+                    <div class="project-detail-title">
+                        <div>
+                            <p class="eyebrow dark"><span></span> Request overview</p>
+                            <h2>{{ project_request.title }}</h2>
+                        </div>
+                    </div>
+                    <dl class="project-facts">
+                        <div><dt>Project type</dt><dd>{{ project_request.project_type }}</dd></div>
+                        <div><dt>Organization</dt><dd>{{ project_request.organization|default:"Not provided" }}</dd></div>
+                        <div><dt>Preferred timeline</dt><dd>{{ project_request.preferred_timeline }}</dd></div>
+                        <div><dt>Budget estimate</dt><dd>{{ project_request.budget_estimate }}</dd></div>
+                    </dl>
+                    <h3>Project description</h3>
+                    <p class="project-description">{{ project_request.description|linebreaksbr }}</p>
+                    {% if project_request.required_features %}
+                        <h3>Requested features</h3>
+                        <p class="project-description">{{ project_request.required_features|linebreaksbr }}</p>
+                    {% endif %}
+                </section>
+
+                <section class="project-detail-card project-milestones">
+                    <p class="eyebrow dark"><span></span> Delivery plan</p>
+                    <h2>Milestones</h2>
+                    {% if project_request.milestones.all %}
+                        <ol>
+                            {% for milestone in project_request.milestones.all %}
+                                <li class="{% if milestone.is_done %}is-done{% endif %}">
+                                    <span class="milestone-check" aria-hidden="true">{% if milestone.is_done %}✓{% endif %}</span>
+                                    <div>
+                                        <strong>{{ milestone.title }}</strong>
+                                        {% if milestone.due_date %}<small>Due {{ milestone.due_date|date:"j M Y" }}</small>{% endif %}
+                                        {% if milestone.completed_at %}<small>Completed {{ milestone.completed_at|date:"j M Y" }}</small>{% endif %}
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ol>
+                    {% else %}
+                        <p class="project-no-updates">The delivery plan will appear here when the team adds project milestones.</p>
+                    {% endif %}
+                </section>
+
+                <section class="project-detail-card project-updates">
+                    <p class="eyebrow dark"><span></span> Project activity</p>
+                    <h2>Updates from the team</h2>
+                    {% if project_request.updates.all %}
+                        <ol class="project-timeline">
+                            {% for update in project_request.updates.all %}
+                                <li>
+                                    <span class="project-timeline-dot" aria-hidden="true"></span>
+                                    <div>
+                                        <p>{{ update.message|linebreaksbr }}</p>
+                                        {% if update.image %}
+                                            <a class="project-update-image-link" href="{% url 'projects:update_image' update.pk %}" target="_blank" rel="noopener noreferrer">
+                                                <img class="project-update-image" src="{% url 'projects:update_image' update.pk %}" alt="Screenshot attached to project update" loading="lazy">
+                                            </a>
+                                        {% endif %}
+                                        <time datetime="{{ update.created_at|date:'c' }}">{{ update.created_at|date:"j M Y, g:i a" }}</time>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ol>
+                    {% else %}
+                        <p class="project-no-updates">There are no updates yet. New information from the team will appear here.</p>
+                    {% endif %}
+                </section>
+
+                <section class="project-detail-card project-discussion">
+                    <p class="eyebrow dark"><span></span> Project discussion</p>
+                    <h2>Questions and comments</h2>
+                    {% if project_request.comments.all %}
+                        <ol class="project-comment-list">
+                            {% for comment in project_request.comments.all %}
+                                <li>
+                                    <strong>{{ comment.user.get_full_name|default:comment.user.username }}</strong>
+                                    {% if comment.update %}<small>About: {{ comment.update.message|truncatewords:12 }}</small>{% endif %}
+                                    <p>{{ comment.message|linebreaksbr }}</p>
+                                    <time datetime="{{ comment.created_at|date:'c' }}">{{ comment.created_at|date:"j M Y, g:i a" }}</time>
+                                </li>
+                            {% endfor %}
+                        </ol>
+                    {% else %}
+                        <p class="project-no-updates">No comments yet. Send the team a question or update below.</p>
+                    {% endif %}
+                    <form class="project-comment-form" method="post">
+                        {% csrf_token %}
+                        {% for field in comment_form %}
+                            <div>
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.errors %}<div class="invalid-feedback d-block">{{ field.errors|join:" " }}</div>{% endif %}
+                            </div>
+                        {% endfor %}
+                        <button class="btn btn-primary" type="submit">Post comment</button>
+                    </form>
+                </section>
+            </div>
+
+            <aside class="project-detail-sidebar">
+                <p class="eyebrow"><span></span> Project workspace</p>
+                <strong class="project-sidebar-stage">{{ project_request.get_stage_display }}</strong>
+                <p>{{ project_request.progress_percent }}% complete · Updated {{ project_request.updated_at|date:"j F Y" }}.</p>
+                {% if project_request.staging_url %}
+                    <a class="project-preview-button" href="{{ project_request.staging_url }}" target="_blank" rel="noopener noreferrer">Preview your project <span aria-hidden="true">↗</span></a>
+                {% endif %}
+                <a href="{% url 'core:contact' %}">Need help? Contact NEXORA <span aria-hidden="true">→</span></a>
+            </aside>
+        </div>
+
+        <section class="project-detail-card project-payment-card">
+            <p class="eyebrow dark"><span></span> Billing</p>
+            <h2>Project payment status</h2>
+            {% if linked_order %}
+                <p>Order {{ linked_order.order_number }} · {{ linked_order.get_status_display }} · {{ linked_order.currency }} {{ linked_order.total|floatformat:2 }}</p>
+                {% if linked_order.payments.all %}
+                    <ul>
+                        {% for payment in linked_order.payments.all %}
+                            <li>{{ payment.get_method_display }} — {{ payment.get_status_display }}{% if payment.completed_at %} on {{ payment.completed_at|date:"j M Y" }}{% endif %}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No payment has been started for this order yet.</p>
+                {% endif %}
+                <a class="btn btn-outline-primary" href="{% url 'orders:order_detail' linked_order.order_number %}">View payment details</a>
+            {% else %}
+                <p>Payment tracking will appear here if the team links an order to this project.</p>
+            {% endif %}
+        </section>
+        </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

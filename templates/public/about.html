@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About NEXORA | NEXORA Digital Solutions{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block body %}
+<section class="page-hero about-hero" aria-labelledby="about-title">
+    <div class="page-hero-grid" aria-hidden="true"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7 about-hero-copy">
+                <p class="eyebrow"><span></span> About NEXORA</p>
+                <h1 id="about-title">Technology should move your business <em>forward.</em></h1>
+                <p class="about-hero-lead">We bring thoughtful design and dependable engineering together to solve practical business challenges, from the first idea to long-term support.</p>
+                <div class="about-hero-actions">
+                    <a class="btn btn-primary btn-lg" href="{% url 'core:services' %}">Explore our services <span aria-hidden="true">→</span></a>
+                    <a class="btn btn-outline-light btn-lg" href="{% url 'projects:request_project' %}">Start a project</a>
+                </div>
+                <p class="about-hero-note"><span aria-hidden="true"></span> A technology partner for teams in Kenya and beyond.</p>
+            </div>
+            <div class="col-lg-5">
+                <div class="about-hero-visual">
+                    <div class="about-visual-grid" aria-hidden="true"></div>
+                    <div class="about-visual-glow about-visual-glow-blue" aria-hidden="true"></div>
+                    <div class="about-visual-glow about-visual-glow-teal" aria-hidden="true"></div>
+                    <img class="about-background-logo" src="{% static 'images/nexora-orbital-logo.png' %}" alt="NEXORA orbital symbol">
+                    <div class="about-orbit about-orbit-one" aria-hidden="true"></div>
+                    <div class="about-orbit about-orbit-two" aria-hidden="true"></div>
+                    <div class="about-visual-label about-visual-label-top">
+                        <span class="about-label-dot"></span>
+                        <span>Thoughtful by design</span>
+                    </div>
+                    <div class="about-visual-label about-visual-label-bottom">
+                        <span class="about-label-code" aria-hidden="true">&lt;/&gt;</span>
+                        <span><small>Built for</small><strong>real-world progress</strong></span>
+                    </div>
+                    <span class="about-visual-index" aria-hidden="true">N / 01</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-intro about-section" id="company">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 about-reveal">
+                {% include "components/section_heading.html" with eyebrow="Who we are" title="A practical technology partner for ambitious organizations." %}
+                <p class="about-body-copy">NEXORA Digital Solutions plans, builds and supports websites, custom web applications and digital products. We help organizations turn disconnected processes, outdated experiences and promising ideas into useful digital tools.</p>
+                <p class="about-body-copy">Our work is grounded in clear communication, considered design and maintainable engineering, so the solution can keep serving the people who rely on it.</p>
+            </div>
+            <div class="col-lg-6">
+                <div class="about-stat-grid" aria-label="About NEXORA at a glance">
+                    <article class="about-stat about-reveal">
+                        <strong data-about-counter="6">6</strong>
+                        <span>steps in our delivery process</span>
+                    </article>
+                    <article class="about-stat about-stat-accent about-reveal">
+                        <strong data-about-counter="4">4</strong>
+                        <span>digital service divisions</span>
+                    </article>
+                    <article class="about-stat about-stat-wide about-reveal">
+                        <strong data-about-counter="4">4</strong>
+                        <span>core values guiding our work</span>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-story about-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+                <div class="story-visual about-reveal" aria-hidden="true">
+                    <span class="story-visual-kicker">The NEXORA approach</span>
+                    <div class="story-visual-line"><span>Understand</span><i></i><b>the need</b></div>
+                    <div class="story-visual-line"><span>Shape</span><i></i><b>the solution</b></div>
+                    <div class="story-visual-line"><span>Build</span><i></i><b>with care</b></div>
+                    <div class="story-visual-line"><span>Support</span><i></i><b>what matters</b></div>
+                    <span class="story-visual-mark">N</span>
+                </div>
+            </div>
+            <div class="col-lg-7 about-reveal">
+                {% include "components/section_heading.html" with eyebrow="Our story" title="Good technology starts with listening." %}
+                <p class="about-body-copy">NEXORA is shaped by a simple belief: technology is most valuable when it makes work clearer, services easier to reach and ideas possible to put into practice.</p>
+                <p class="about-body-copy">That is why we begin with the problem, not a preselected product. We work to understand the people and processes involved, then shape a right-sized digital solution and stay available as it evolves.</p>
+                <p class="about-body-copy">The result is a more considered partnership: focused on useful outcomes, transparent decisions and technology that can grow with the organization.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-purpose about-section">
+    <div class="container">
+        {% include "components/section_heading.html" with eyebrow="Our direction" title="Clear purpose. Long-term perspective." align="center" %}
+        <div class="row g-4">
+            <div class="col-lg-6 about-reveal">
+                <article class="purpose-card purpose-card-mission">
+                    <span class="purpose-card-index">01 / MISSION</span>
+                    <h3>Make technology useful.</h3>
+                    <p>Turn complex needs and ambitious ideas into reliable digital solutions that help organizations do their work better.</p>
+                    <span class="purpose-card-symbol" aria-hidden="true">↗</span>
+                </article>
+            </div>
+            <div class="col-lg-6 about-reveal">
+                <article class="purpose-card purpose-card-vision">
+                    <span class="purpose-card-index">02 / VISION</span>
+                    <h3>Move progress forward.</h3>
+                    <p>Make thoughtful, professional technology more accessible to growing businesses and institutions in Kenya and around the world.</p>
+                    <span class="purpose-card-symbol" aria-hidden="true">⌁</span>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-values about-section">
+    <div class="container">
+        {% include "components/section_heading.html" with eyebrow="What guides us" title="Four values behind every detail." align="center" %}
+        <div class="row g-3">
+            <div class="col-sm-6 col-xl-3 about-reveal">
+                <article class="about-value-card">
+                    <span class="about-value-number">01</span>
+                    <span class="about-value-icon" aria-hidden="true">✳</span>
+                    <h3>Innovation</h3>
+                    <p>Stay curious, explore better approaches and use technology with intention.</p>
+                </article>
+            </div>
+            <div class="col-sm-6 col-xl-3 about-reveal">
+                <article class="about-value-card">
+                    <span class="about-value-number">02</span>
+                    <span class="about-value-icon" aria-hidden="true">◈</span>
+                    <h3>Reliability</h3>
+                    <p>Build carefully, communicate clearly and take responsibility for the details.</p>
+                </article>
+            </div>
+            <div class="col-sm-6 col-xl-3 about-reveal">
+                <article class="about-value-card">
+                    <span class="about-value-number">03</span>
+                    <span class="about-value-icon" aria-hidden="true">◇</span>
+                    <h3>Integrity</h3>
+                    <p>Be honest about options, constraints and the work required to deliver well.</p>
+                </article>
+            </div>
+            <div class="col-sm-6 col-xl-3 about-reveal">
+                <article class="about-value-card">
+                    <span class="about-value-number">04</span>
+                    <span class="about-value-icon" aria-hidden="true">✓</span>
+                    <h3>Excellence</h3>
+                    <p>Keep refining the experience, engineering and support around each solution.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-services about-section" id="about-services">
+    <div class="container">
+        <div class="about-services-heading about-reveal">
+            {% include "components/section_heading.html" with eyebrow="What we do" title="Connected capabilities, shaped around your needs." copy="From a first website to a tailored digital system, our services address the work your organization needs technology to do." %}
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6 about-reveal">
+                <article class="about-service-card">
+                    <div class="about-service-card-top">
+                        <span class="about-service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 13h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                        </span>
+                        <span class="about-service-index">01</span>
+                    </div>
+                    <h3>Website Development</h3>
+                    <p>Responsive, professional websites that explain your value, serve your audience and support your next stage of growth.</p>
+                    <a href="{% url 'core:services' %}">Explore services <span aria-hidden="true">→</span></a>
+                </article>
+            </div>
+            <div class="col-md-6 about-reveal">
+                <article class="about-service-card about-service-card-dark">
+                    <div class="about-service-card-top">
+                        <span class="about-service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><path d="M14 16.5h5M16.5 14v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                        </span>
+                        <span class="about-service-index">02</span>
+                    </div>
+                    <h3>Custom Web Applications</h3>
+                    <p>Purpose-built web systems that organize workflows, connect information and reduce repetitive operational effort.</p>
+                    <a href="{% url 'core:services' %}">Explore services <span aria-hidden="true">→</span></a>
+                </article>
+            </div>
+            <div class="col-md-6 about-reveal">
+                <article class="about-service-card">
+                    <div class="about-service-card-top">
+                        <span class="about-service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4 12 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="about-service-index">03</span>
+                    </div>
+                    <h3>Digital Products</h3>
+                    <p>Ready-to-use templates, components and development resources designed to make useful digital tools easier to create.</p>
+                    <a href="{% url 'products:store' %}">Browse the store <span aria-hidden="true">→</span></a>
+                </article>
+            </div>
+            <div class="col-md-6 about-reveal">
+                <article class="about-service-card">
+                    <div class="about-service-card-top">
+                        <span class="about-service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13v4a2 2 0 0 0 2 2h2v-7H6a2 2 0 0 0-2 2Zm16 0v4a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2Zm-5 7h-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="about-service-index">04</span>
+                    </div>
+                    <h3>Technical Support</h3>
+                    <p>Practical maintenance, troubleshooting, updates and deployment assistance to help keep your digital services dependable.</p>
+                    <a href="{% url 'core:contact' %}">Talk to our team <span aria-hidden="true">→</span></a>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-process about-section" id="our-process">
+    <div class="container">
+        <div class="row align-items-start g-5">
+            <div class="col-lg-5 about-reveal">
+                {% include "components/section_heading.html" with eyebrow="How we work" title="A clear path from idea to ongoing support." %}
+                <p class="about-body-copy">Each engagement follows a considered sequence. Select a stage to see how we move the work forward together.</p>
+            </div>
+            <div class="col-lg-7 about-reveal">
+                <div class="about-process-widget">
+                    <div class="about-process-steps" role="group" aria-label="Project delivery stages">
+                        <button class="about-process-step is-active" type="button" data-process-step aria-pressed="true" data-title="Discovery" data-copy="We listen, ask questions and define the goals, users, constraints and measures of success.">
+                            <span class="about-process-step-number">01</span><span class="about-process-step-label">Discovery</span>
+                        </button>
+                        <button class="about-process-step" type="button" data-process-step aria-pressed="false" data-title="Planning" data-copy="We turn the findings into a focused scope, practical priorities and a shared plan for delivery.">
+                            <span class="about-process-step-number">02</span><span class="about-process-step-label">Planning</span>
+                        </button>
+                        <button class="about-process-step" type="button" data-process-step aria-pressed="false" data-title="Design" data-copy="We shape the structure and interface around real users, clear content and accessible interactions.">
+                            <span class="about-process-step-number">03</span><span class="about-process-step-label">Design</span>
+                        </button>
+                        <button class="about-process-step" type="button" data-process-step aria-pressed="false" data-title="Development" data-copy="We build the agreed solution in maintainable stages, sharing progress and resolving questions as they arise.">
+                            <span class="about-process-step-number">04</span><span class="about-process-step-label">Development</span>
+                        </button>
+                        <button class="about-process-step" type="button" data-process-step aria-pressed="false" data-title="Testing" data-copy="We check key journeys, responsive behavior and implementation details, then refine what needs attention.">
+                            <span class="about-process-step-number">05</span><span class="about-process-step-label">Testing</span>
+                        </button>
+                        <button class="about-process-step" type="button" data-process-step aria-pressed="false" data-title="Delivery and Support" data-copy="We prepare for launch, help you get oriented and remain available for agreed support and improvements.">
+                            <span class="about-process-step-number">06</span><span class="about-process-step-label">Delivery &amp; support</span>
+                        </button>
+                    </div>
+                    <div class="about-process-detail" aria-live="polite" aria-atomic="true">
+                        <span class="about-process-detail-kicker">Selected stage</span>
+                        <h3 data-process-title>Discovery</h3>
+                        <p data-process-copy>We listen, ask questions and define the goals, users, constraints and measures of success.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-stack about-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5 about-reveal">
+                {% include "components/section_heading.html" with eyebrow="Our toolkit" title="A dependable foundation, chosen for the work." %}
+                <p class="about-body-copy">Our current web toolkit brings together proven frameworks and core web technologies. We choose the right combination for the project rather than adding complexity for its own sake.</p>
+            </div>
+            <div class="col-lg-7 about-reveal">
+                <div class="about-tech-list" aria-label="Technologies used by NEXORA">
+                    <span>Python</span>
+                    <span>Django</span>
+                    <span>Bootstrap 5</span>
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>Vanilla JavaScript</span>
+                    <span>PostgreSQL</span>
+                    <span>SQLite</span>
+                </div>
+                <p class="about-tech-note"><span aria-hidden="true">✦</span> Tools selected to support secure, maintainable web experiences.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-why about-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5 about-reveal">
+                {% include "components/section_heading.html" with eyebrow="Why NEXORA" title="Care in the decisions, not just the delivery." %}
+                <p class="about-body-copy">We bring design, engineering and support into one considered process, helping you make confident choices and get technology that fits the way your organization works.</p>
+            </div>
+            <div class="col-lg-7">
+                <ul class="about-why-list">
+                    <li class="about-reveal"><span>01</span><div><h3>Thoughtful design</h3><p>Clear journeys and interfaces made for the people who use them.</p></div></li>
+                    <li class="about-reveal"><span>02</span><div><h3>Disciplined engineering</h3><p>Maintainable implementation shaped around security, reliability and real requirements.</p></div></li>
+                    <li class="about-reveal"><span>03</span><div><h3>Reliable support</h3><p>Practical help with updates, troubleshooting and the work that follows launch.</p></div></li>
+                    <li class="about-reveal"><span>04</span><div><h3>Solutions with purpose</h3><p>Technology selected to solve a problem, not to make a project more complicated.</p></div></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-cta-section">
+    <div class="container">
+        <div class="about-cta-panel about-reveal">
+            <div>
+                <p class="eyebrow"><span></span> Your next step</p>
+                <h2>Let’s move a good idea forward.</h2>
+                <p>Tell us what you are working on. We’ll help you explore a practical way to bring it to life.</p>
+            </div>
+            <div class="about-cta-actions">
+                <a class="btn btn-light btn-lg" href="{% url 'projects:request_project' %}">Start a project <span aria-hidden="true">→</span></a>
+                <a class="about-cta-secondary" href="{% url 'core:contact' %}">Contact NEXORA</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{% static 'js/about.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% load static %}
+<aside class="client-workspace-sidebar" aria-label="Client workspace navigation">
+    <a class="client-workspace-brand" href="{% url 'accounts:dashboard' %}">
+        <img src="{% static 'images/nexora-monogram.png' %}" alt="">
+        <span><strong>NEXORA</strong><small>Client workspace</small></span>
+    </a>
+    <nav class="client-workspace-nav">
+        <span class="client-workspace-nav-label">Workspace</span>
+        <a class="{% if request.resolver_match.url_name == 'dashboard' and request.resolver_match.app_name == 'accounts' %}active{% endif %}" href="{% url 'accounts:dashboard' %}" title="Overview" aria-label="Overview"><b>◫</b><span>Overview</span></a>
+        <span class="client-workspace-nav-label">Projects</span>
+        <a class="{% if request.resolver_match.url_name == 'my_projects' or request.resolver_match.url_name == 'project_detail' %}active{% endif %}" href="{% url 'projects:my_projects' %}" title="My projects" aria-label="My projects"><b>⌁</b><span>My projects</span></a>
+        <a class="{% if request.resolver_match.url_name == 'request_project' %}active{% endif %}" href="{% url 'projects:request_project' %}" title="Request a project" aria-label="Request a project"><b>＋</b><span>Request a project</span></a>
+        <span class="client-workspace-nav-label">Account</span>
+        <a class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}" href="{% url 'accounts:profile' %}" title="Account settings" aria-label="Account settings"><b>⚙</b><span>Account settings</span></a>
+    </nav>
+    <div class="client-workspace-sidebar-footer">
+        <form action="{% url 'accounts:logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit"><b aria-hidden="true">↪</b><span>Log out</span></button>
+        </form>
+    </div>
+</aside>

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | NEXORA Digital Solutions{% endblock %}
+
+{% block body %}
+<section class="page-hero compact orbital-watermark orbital-watermark-centered">
+    <div class="page-hero-grid" aria-hidden="true"></div>
+    <div class="container position-relative">
+        <p class="eyebrow"><span></span> Contact NEXORA</p>
+        <h1>Let’s discuss your next digital goal.</h1>
+        <p>Reach out for a project quotation, technical support request or general question.</p>
+    </div>
+</section>
+<section class="contact-page-section orbital-watermark orbital-watermark-centered orbital-watermark-light">
+    <div class="container">
+        <div class="contact-layout">
+            <div class="contact-details">
+                <p class="eyebrow dark"><span></span> Direct contact</p>
+                <h2>Start with a clear conversation.</h2>
+                <div class="contact-method"><span>@</span><div><small>Email</small><strong>hello@nexora.digital</strong></div></div>
+                <div class="contact-method">
+                    <span>☎</span>
+                    <div>
+                        <small>Phone / WhatsApp</small>
+                        <strong><a href="tel:+254725371365">0725371365</a></strong>
+                        <a href="https://wa.me/254725371365" target="_blank" rel="noopener" aria-label="Contact NEXORA on WhatsApp">
+                            Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-method"><span>⌖</span><div><small>Business location</small><strong>Kenya · Serving clients remotely</strong></div></div>
+            </div>
+            <form class="contact-form" method="post" action="{% url 'projects:request_project' %}">
+                {% csrf_token %}
+                <div class="row g-3">
+                    <div class="col-md-6"><label class="form-label" for="contact-name">Name</label><input class="form-control" id="contact-name" name="name" required></div>
+                    <div class="col-md-6"><label class="form-label" for="contact-email">Email</label><input class="form-control" id="contact-email" type="email" name="email" required></div>
+                    <div class="col-12"><label class="form-label" for="contact-message">How can we help?</label><textarea class="form-control" id="contact-message" name="message" rows="6" required></textarea></div>
+                    <div class="col-12"><a class="btn btn-primary btn-lg" href="mailto:hello@nexora.digital?subject=NEXORA%20project%20enquiry">Send by email <span aria-hidden="true">→</span></a></div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

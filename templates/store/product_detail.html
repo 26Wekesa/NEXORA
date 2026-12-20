@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.title }} | NEXORA Store{% endblock %}
+
+{% block body %}
+<section class="product-detail-hero orbital-watermark orbital-watermark-light">
+    <div class="container">
+        <nav class="breadcrumb-nexora" aria-label="Breadcrumb">
+            <a href="{% url 'products:store' %}">Store</a><span>/</span><span>{{ product.category.name }}</span>
+        </nav>
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-7">
+                <div class="detail-gallery">
+                    {% if product.preview_image %}
+                        <img src="{{ product.preview_image.url }}" alt="{{ product.title }}">
+                    {% else %}
+                        <div class="product-placeholder detail-placeholder"><span>&lt;/&gt;</span></div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <p class="eyebrow dark"><span></span> {{ product.category.name }}</p>
+                <h1>{{ product.title }}</h1>
+                <p class="detail-summary">{{ product.short_description }}</p>
+                <div class="detail-price">{{ product.price }}</div>
+                <form method="post" action="{% url 'cart:add' product.pk %}" data-cart-form>
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <button type="submit" class="btn btn-primary btn-lg w-100">Add to cart <span aria-hidden="true">→</span></button>
+                </form>
+                {% if product.demo_url %}<a class="detail-demo" href="{{ product.demo_url }}" target="_blank" rel="noopener">View live demonstration</a>{% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="detail-information orbital-watermark orbital-watermark-light">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <h2>About this product</h2>
+                <p>{{ product.description|linebreaksbr }}</p>
+                {% if product.features %}
+                    <h2>Features</h2>
+                    <div class="feature-list">{{ product.features|linebreaksbr }}</div>
+                {% endif %}
+            </div>
+            <aside class="col-lg-4">
+                <div class="detail-facts">
+                    {% if product.technologies %}<p><span>Technologies</span><strong>{{ product.technologies }}</strong></p>{% endif %}
+                    {% if product.compatibility %}<p><span>Compatibility</span><strong>{{ product.compatibility }}</strong></p>{% endif %}
+                    {% if product.license_terms %}<p><span>License</span><strong>{{ product.license_terms }}</strong></p>{% endif %}
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

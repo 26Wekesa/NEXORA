@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Portfolio | NEXORA Digital Solutions{% endblock %}
+
+{% block body %}
+<section class="page-hero compact orbital-watermark orbital-watermark-centered">
+    <div class="page-hero-grid" aria-hidden="true"></div>
+    <div class="container position-relative">
+        <p class="eyebrow"><span></span> Selected work</p>
+        <h1>Digital work built for clarity, utility and growth.</h1>
+        <p>Explore representative projects and the solutions behind them.</p>
+    </div>
+</section>
+
+<section class="portfolio-section orbital-watermark orbital-watermark-centered orbital-watermark-light">
+    <div class="container">
+        <div class="portfolio-toolbar" role="group" aria-label="Portfolio categories">
+            <button class="active" type="button" data-filter="all">All work</button>
+            {% for category in categories %}
+                <button type="button" data-filter="{{ category|slugify }}">{{ category }}</button>
+            {% endfor %}
+        </div>
+        <div class="row g-4 portfolio-grid">
+            {% for project in projects %}
+                <div class="col-md-6 col-lg-4" data-category="{{ project.category|slugify }}">
+                    <article class="portfolio-card">
+                        <a class="portfolio-preview" href="{% url 'core:portfolio_detail' project.slug %}">
+                            {% if project.image %}
+                                <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                            {% else %}
+                                <div class="portfolio-preview preview-blue" aria-hidden="true">
+                                    <div class="preview-shell"><span></span><span></span><span></span></div>
+                                </div>
+                            {% endif %}
+                        </a>
+                        <div class="portfolio-content">
+                            <p>{{ project.category }}</p>
+                            <h2><a href="{% url 'core:portfolio_detail' project.slug %}">{{ project.title }}</a></h2>
+                            <p>{{ project.short_description }}</p>
+                            <div>
+                                {% for technology in project.technologies.all %}
+                                    <span>{{ technology.name }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="empty-state"><h2>Portfolio projects are coming soon</h2><p>Published case studies will appear here.</p></div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

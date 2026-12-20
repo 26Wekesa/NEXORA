@@ -1,0 +1,9 @@
+<div class="section-heading{% if align == 'center' %} text-center mx-auto{% endif %}">
+    {% if eyebrow %}
+        <p class="eyebrow dark{% if align == 'center' %} justify-content-center{% endif %}">
+            <span></span> {{ eyebrow }}
+        </p>
+    {% endif %}
+    {% if title %}<h2>{{ title }}</h2>{% endif %}
+    {% if copy %}<p class="section-copy">{{ copy }}</p>{% endif %}
+</div>
